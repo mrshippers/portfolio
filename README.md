@@ -11,6 +11,7 @@ Static HTML, CSS and JavaScript with no framework, no dependencies and no build 
 | `index.html` | the portfolio: work and craft tabs |
 | `citrus-jelly/` | a soft-body orange slice in WebGPU |
 | `week-resolved/` | an engineering write-up |
+| `functions/hit.js` | passes each page view to the visit counter; no cookie. Figures: `node scripts/stats.mjs` in the shippersstudio repo |
 | `assets/` | images and video; `manifest.json` lists which optional pieces to show |
 | `HANDOFF.md` | design constraints and notes on open work |
 

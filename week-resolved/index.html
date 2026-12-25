@@ -398,13 +398,13 @@ draw();strips();let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTim
 </script>
 
 <script>
-/* visit count: one line to the shared counter (shippersstudio repo, netlify/functions/hit.mjs). No cookie, nothing about the visitor. Open once with ?nocount to leave your own visits out. */
+/* visit count: one line to functions/hit.js, which passes it to the shared counter. No cookie, nothing about the visitor. Open once with ?nocount to leave your own visits out. */
 (function(){
   try{
     if(/[?&]nocount/.test(location.search)) localStorage.setItem('nocount','1');
     if(localStorage.getItem('nocount')||location.hostname!=='joai.pages.dev'||!navigator.sendBeacon) return;
     var from=''; try{ from=document.referrer?new URL(document.referrer).hostname:''; }catch(e){}
-    navigator.sendBeacon('https://shippersstudio.io/.netlify/functions/hit',JSON.stringify({p:location.pathname,r:from}));
+    navigator.sendBeacon('/hit',JSON.stringify({p:location.pathname,r:from}));
   }catch(e){}
 })();
 </script>
