@@ -45,7 +45,7 @@ const UPPER = `
   // what the photo shows decides the moulding: stripes stand proud and glossy, the inside windows sit below the skin
   float lum = dot(c, vec3(.3, .5, .2)) / ${KEEP}, red = smoothstep(.10, .36, (c.r - max(c.g, c.b)) / ${KEEP}), dark = 1. - smoothstep(.05, .24, lum), ink = max(red, dark);
   float nose = smoothstep(.405, .45, vP.z) * (1. - dn) * (1. - smoothstep(.55, .9, n0.y)); nose = max(nose, smoothstep(.36, .43, vP.z) * smoothstep(.30, .62, n0.z) * (1. - dn)); float kf = 1. - smoothstep(.0012, .004, fwidth(vP.x) + fwidth(vP.y)), kn = kf * sin(vP.x * 1900.) * sin(vP.y * 1900.); c = mix(c, vec3(.555, .555, .56) * (1. + .05 * kn), nose);
-  c *= 1. + .2 * red * (1. - dark);   /* his own photos show the stripes a brighter coral than the shop shots */   // no photo looks at the very front of the toe square on, so the top photo's skin is drawn down over it
+  c = mix(c, vec3(c.r * 1.18, max(c.g, c.r * .21), max(c.b, c.r * .20)), .75 * red * (1. - dark));   /* his own photos show the stripes a brighter coral than the shop shots */   // no photo looks at the very front of the toe square on, so the top photo's skin is drawn down over it
   vec2 m = vec2(vP.z, vS.x); float fine = (1. - smoothstep(.0010, .0030, fwidth(m.x) + fwidth(m.y))) * (1. - smoothstep(.40, .455, vP.z));
   float wv = sin((m.x + m.y * .577) * 1750.) + sin((m.x - m.y * .577) * 1750.) + sin(m.y * 2020.);
   relief = (1. - dn) * .0017 * mix(ink, red - dark, med) + fine * .00006 * wv * (1. - ink); c *= 1. + fine * .04 * wv * (1. - ink); gloss = mix(1., .82, ink * (1. - med));
@@ -74,8 +74,11 @@ const UPPER = `
   vec3 liner = mix(vec3(.60, .47, .49) * (1. - .16 * pf * smoothstep(.2, .8, pore)), bed, flr);
   relief = mix(relief, -.0004 * pf * smoothstep(.2, .8, pore) * (1. - flr), inn); gloss = mix(gloss, 1.5, inn); diffuseColor.rgb = mix(c, liner * mix(deep, pow(deep, .75), flr), inn);   /* the bright coral footbed is shaded half as hard as the walls */`;
 // Plate and studs take the outside photo on both sides: the inside photo is of the dearer model, whose plate is clear.
+// Studs are moulded in the colour of the plate they stand on: black on the caps, white elsewhere. The sole photo, blurred, says which.
+const STUD = `float gloss = 1.; diffuseColor.rgb = mix(vec3(.022), vec3(.555, .555, .56), smoothstep(.22, .40, dot(texture2D(soleT, plan(vP), 4.5).rgb, vec3(.3, .5, .2))));`;
 const PLATE = `
   float dn, gloss = 1.; vec3 c = shot(vP, normalize(vN0), 0., dn); gloss = mix(1., 1.7, 1. - smoothstep(.05, .24, dot(c, vec3(.3, .5, .2)) / ${KEEP})); /* the black parts are satin, not mirror */ c *= mix(1., smoothstep(.05, .6, dot(c, vec3(.3, .5, .2)) / ${KEEP}), smoothstep(.15, .24, vP.z) * dn);   /* the forefoot underside is solid black on the boot; the photo's reflections had greyed it */
+  float blk = (1. - smoothstep(.22, .40, dot(texture2D(soleT, plan(vP), 4.5).rgb, vec3(.3, .5, .2)))) * dn; c = mix(c, vec3(.02) + c * .10, blk); gloss = mix(gloss, 1.5, blk);   /* the toe and heel caps are plain black plastic: the photo's studio reflections read as chrome, so only a trace is kept */
   float cap = smoothstep(.415, .44, vP.z) * (1. - dn); c = mix(c, vec3(.022), cap); gloss = mix(gloss, 1.5, cap); diffuseColor.rgb = c;`;
 
 export async function loadBoots(aniso = 8) {
@@ -84,7 +87,7 @@ export async function loadBoots(aniso = 8) {
   const [geo, med, latE, medE, topE, ...tex] = await Promise.all([parts(), load('med'), edge('lat'), edge('med'), edge('top'), ...['lat', 'top', 'sole', 'lat-l', 'top-l', 'sole-l'].map(load)]);
   return [0, 1].map(left => {   // the left boot is the right one mirrored, with its lettering turned back round in its own photos
     const u = { latT: { value: tex[left * 3] }, medT: { value: med }, topT: { value: tex[left * 3 + 1] }, soleT: { value: tex[left * 3 + 2] }, mir: { value: left ? -1 : 1 }, latE: { value: latE }, medE: { value: medE }, topE: { value: topE } };
-    const plate = () => patch(new T.MeshPhysicalMaterial({ roughness: .26, clearcoat: 1, clearcoatRoughness: .08 }), u, false, PLATE), stud = new T.MeshPhysicalMaterial({ color: new T.Color(.555, .555, .56), roughness: .3, clearcoat: .8, clearcoatRoughness: .12 });   // moulded in the plate's white, not the photo's shading
+    const plate = () => patch(new T.MeshPhysicalMaterial({ roughness: .26, clearcoat: 1, clearcoatRoughness: .08 }), u, false, PLATE), stud = patch(new T.MeshPhysicalMaterial({ roughness: .3, clearcoat: .8, clearcoatRoughness: .12 }), u, false, STUD);   // moulded in the plate's white, not the photo's shading
     const mats = { upper: patch(new T.MeshPhysicalMaterial({ roughness: .5, clearcoat: .22, clearcoatRoughness: .35 }), u, true, UPPER), plate: plate(),
       spine: new T.MeshPhysicalMaterial({ color: new T.Color(.76, .03, .05), roughness: .3, clearcoat: .8, clearcoatRoughness: .15 }), shanks: stud, tips: stud };
     const g = new T.Group(), skin = new T.Group(); skin.scale.x = left ? -1 : 1; g.add(skin);
