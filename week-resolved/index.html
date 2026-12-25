@@ -397,4 +397,15 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,TAU=Math.PI*2;
 draw();strips();let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(draw,120)});
 </script>
 
+<script>
+/* visit count: one line to the shared counter (shippersstudio repo, netlify/functions/hit.mjs). No cookie, nothing about the visitor. Open once with ?nocount to leave your own visits out. */
+(function(){
+  try{
+    if(/[?&]nocount/.test(location.search)) localStorage.setItem('nocount','1');
+    if(localStorage.getItem('nocount')||location.hostname!=='joai.pages.dev'||!navigator.sendBeacon) return;
+    var from=''; try{ from=document.referrer?new URL(document.referrer).hostname:''; }catch(e){}
+    navigator.sendBeacon('https://shippersstudio.io/.netlify/functions/hit',JSON.stringify({p:location.pathname,r:from}));
+  }catch(e){}
+})();
+</script>
 </body></html>
