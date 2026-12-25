@@ -7,3 +7,4 @@
 - [Portfolio](https://joai.pages.dev/): the work (roles and products) and the craft (interfaces and renders)
 - [The week, resolved](https://joai.pages.dev/week-resolved/): an engineering write-up built from git by a scheduled agent run
 - [Citrus Jelly](https://joai.pages.dev/citrus-jelly/): a soft-body orange slice rendered in WebGPU
+- [New boots](https://joai.pages.dev/boots/): a pair of football boots in Three.js, shape and surface taken from photographs of the real boot

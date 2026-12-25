@@ -181,7 +181,7 @@ a.proj:hover h3{color:var(--gold)}
 .stage>video,.stage>img,.stage>iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;border:0}
 .stage>img[data-px]{transform:scale(1.08) translateY(var(--px,0));will-change:transform}
 .ticker{position:absolute;inset:0;overflow:hidden;outline:none}
-.ticker .track{display:flex;gap:10px;height:100%;width:max-content;animation:tick 26s linear infinite}
+.ticker .track{display:flex;gap:10px;height:100%;width:max-content;animation:tick 39s linear infinite}
 .ticker figure>a{display:block;height:100%;color:inherit;text-decoration:none}
 .ticker figure>a:focus-visible{outline-offset:-4px}
 .ticker:hover .track,.ticker:focus-visible .track{animation-play-state:paused}
@@ -394,12 +394,14 @@ footer{padding:28px 0 48px;color:var(--mute);font-size:13px;display:flex;justify
   <article class="piece">
     <div class="frame">
       <div class="chrome"><span class="url">3D rendering</span></div>
-      <div class="stage"><div class="ticker" tabindex="0" aria-label="3D rendering, scrolling: Halyard R7, then Citrus Jelly. Pause by pointing at it.">
+      <div class="stage"><div class="ticker" tabindex="0" aria-label="3D rendering, scrolling: Halyard R7, Citrus Jelly, then new boots. Pause by pointing at it.">
         <div class="track">
           <figure class="dark"><a href="https://shippersstudio.io/demos/halyard/"><img src="assets/halyard.jpg" alt="Halyard R7: a field radio on a turned plinth, tuned to 96.40 FM. Opens Halyard" loading="lazy"><figcaption>halyard r7</figcaption></a></figure>
           <figure><a href="citrus-jelly/"><img src="assets/jelly.jpg" alt="Citrus Jelly: a gummy orange slice pulled up by its rind, the flesh narrowing, segments, membranes and bubbles stretching with it. Opens Citrus Jelly" loading="lazy"><figcaption>citrus jelly</figcaption></a></figure>
+          <figure class="dark"><a href="boots/"><img src="assets/boots.jpg" alt="New boots: a left and right white laceless football boot with red stripes, floating over floodlit grass. Opens the boots" loading="lazy"><figcaption>new boots</figcaption></a></figure>
           <figure class="dark" aria-hidden="true"><a href="https://shippersstudio.io/demos/halyard/" tabindex="-1"><img src="assets/halyard.jpg" alt="" loading="lazy"><figcaption>halyard r7</figcaption></a></figure>
           <figure aria-hidden="true"><a href="citrus-jelly/" tabindex="-1"><img src="assets/jelly.jpg" alt="" loading="lazy"><figcaption>citrus jelly</figcaption></a></figure>
+          <figure class="dark" aria-hidden="true"><a href="boots/" tabindex="-1"><img src="assets/boots.jpg" alt="" loading="lazy"><figcaption>new boots</figcaption></a></figure>
         </div>
       </div></div>
     </div>
@@ -407,8 +409,9 @@ footer{padding:28px 0 48px;color:var(--mute);font-size:13px;display:flex;justify
       <h3>3D rendering</h3>
       <p class="what">I like seeing a thing properly before it exists, and I'm fussy about how it reads. Surfaces come first: the fibres on a court, the gloss on a casing, a shader that looks like the material instead of like a computer. Then truth to the source: real dimensions, real colours, nothing invented to fill a gap.</p>
       <p class="what">Halyard R7 and Citrus Jelly are objects made entirely in code. Halyard is a field radio you can tune by moving across the page, take apart and hear. The jelly is 2,496 tetrahedra that keep their volume, so the flesh narrows when you pull it and wobbles back when you let go.</p>
+      <p class="what">The boots are my own pair, a left and a right you can turn over. Their shape is measured off photographs of the real boot and the photographs are laid back onto it, so the stripes, stitching and soleplate are the real ones.</p>
       <dl><dt>Built with</dt><dd>Three.js for the radio, WebGPU and WGSL for the jelly, one HTML file each</dd><dt>Detail</dt><dd>The segments, membranes and bubbles sit inside the flesh, so they stretch with it</dd></dl>
-      <p class="gos"><a class="go" href="https://shippersstudio.io/demos/halyard/">Open Halyard</a><a class="go" href="citrus-jelly/">Open Citrus Jelly</a></p>
+      <p class="gos"><a class="go" href="https://shippersstudio.io/demos/halyard/">Open Halyard</a><a class="go" href="citrus-jelly/">Open Citrus Jelly</a><a class="go" href="boots/">Open the boots</a></p>
     </div>
   </article>
 
