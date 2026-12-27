@@ -140,7 +140,7 @@ h1{font-weight:800;font-size:clamp(50px,8.2vw,118px);line-height:.92;letter-spac
 .proj h3 small{font-size:14px;font-weight:400;color:var(--mute);margin-left:10px}
 .proj p{color:var(--body);margin-top:4px;font-size:16px}
 .proj .rc{text-align:right}
-.proj .rc .num{display:block;font-size:30px;color:var(--ink);line-height:1}
+.proj .rc .num{display:block;white-space:nowrap;font-size:30px;color:var(--ink);line-height:1}
 .proj .rc span:last-child{font-size:13px;color:var(--mute)}
 a.proj:hover h3{color:var(--gold)}
 
@@ -187,7 +187,12 @@ a.proj:hover h3{color:var(--gold)}
 .ticker:hover .track,.ticker:focus-visible .track{animation-play-state:paused}
 .ticker figure{position:relative;flex:none;height:100%;width:var(--tw,640px);overflow:hidden;background:var(--bg-2)}
 .ticker img{width:100%;height:100%;object-fit:cover;object-position:center}
-.ticker figcaption{position:absolute;left:14px;bottom:12px;font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--ink);letter-spacing:.02em}
+.play{position:absolute;left:0;top:0;border:0;transform-origin:0 0;opacity:0}
+.play.on{opacity:1}
+.tp{display:none}
+@media (hover:none){.pt{display:none}.tp{display:inline}}
+.ticker figure:has(.play.on) figcaption{opacity:0}
+.ticker figcaption{z-index:2;position:absolute;left:14px;bottom:12px;font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--ink);letter-spacing:.02em}
 .ticker figure.dark figcaption{color:#e9eaee}
 @keyframes tick{to{transform:translateX(calc(-50% - 5px))}}
 @media (prefers-reduced-motion:reduce){.ticker{overflow-x:auto;scroll-snap-type:x mandatory}.ticker .track{animation:none}.ticker figure{scroll-snap-align:start}}
@@ -309,8 +314,9 @@ footer{padding:28px 0 48px;color:var(--mute);font-size:13px;display:flex;justify
         <p>One place to run an MSK clinic and know whether it is growing. It sits over the practice-management system the clinic already uses and gives operations an actual method: the phone, the patient base, the clinical questions and the numbers, unified and measured. I own engineering, product, infrastructure, security and GDPR.</p>
         <ul>
           <li><b>Ava</b> answers the clinic phone. Twilio into ElevenLabs conversational AI running Claude, with tool calls into a TypeScript booking layer that writes to Cliniko and WriteUpp.</li>
+          <li><b>Outreach</b> finds, checks and emails UK MSK clinics, three emails at most. The same repo runs a QA agent that tests production three times a day, triages the failure and opens the fix as a PR.</li>
           <li><b>Pulse</b> sorts patients into lifecycle cohorts, scores drop-off risk and runs re-engagement on whatever channel each patient actually replies to. Measured against a randomised holdout, so the number it reports is a real one.</li>
-          <li><b>Evidence</b> gives cited clinical answers from local open-weight models, including a Gemma I distilled and fine-tuned myself. Citations are built in code, never written by the model.</li>
+          <li><b>Evidence</b> is model distillation. A large teacher model drafts how a senior MSK clinician reasons, and I curate it into 500 training examples: 450 to train, 50 held out. The student is a 3B open-weight model, LoRA r=16, sized for an 8GB machine. Retrieval sits beside it for the facts, and citations are built in code.</li>
           <li><b>The release gate.</b> Ava passed go-live on strict terms: 898 simulated calls across the fleet run, 97.4% passed, zero critical faults. The gate is 95% with zero critical. Under it, nothing ships.</li>
           <li><b>The frontend</b> is Next.js, React and TypeScript on a typed token layer, so every surface retints from one palette. Contrast audited in both themes.</li>
         </ul>
@@ -321,7 +327,7 @@ footer{padding:28px 0 48px;color:var(--mute);font-size:13px;display:flex;justify
         <ul>
           <li><b>Driiva.</b> Insurtech. React, Vite and Firebase on the web plus an Expo app, both over one identity layer, rebuilt and cut over in production.</li>
           <li><b>dpsfilm.</b> A site for a London football and fashion photographer and cinematographer. A WebGL sky takes its colour from whichever frame is on screen, one tournament scrolls from dusk into floodlights, and his logo is a three.js model in the footer.</li>
-          <li><b>TradeMind.</b> A voice-first operations platform for UK electricians, shipped to iOS through TestFlight. Design system and brand book first, then the app: dictation into certificates, a compliance vault, Stripe Connect payouts. Scoped, built and handed over.</li>
+          <li><b>TradeMind.</b> A business app for UK electricians, on iOS through TestFlight: AI receptionist, jobs, quotes, invoices, a compliance vault, and Stripe Connect holding each certificate until it is paid for.</li>
           <li><b>Counsel.</b> Case management for a family law practice: clients, cases and conflict-of-interest checks before a case opens. Cloudflare Workers and Supabase, delivered.</li>
           <li><b>Slate.</b> A pricing and invoicing app for creatives, wrapped for mobile. Plus the smaller things a studio accumulates: an iCloud Mail MCP server, a fragrance app, and home-screen icons for my own apps.</li>
         </ul>
@@ -330,7 +336,7 @@ footer{padding:28px 0 48px;color:var(--mute);font-size:13px;display:flex;justify
         <div><div class="role-head"><h3>Spires Physiotherapy <span>managing director, senior physiotherapist</span></h3><span class="when">2021 to now</span></div>
           <p>Co-own and run a three-person clinic with 150+ five-star reviews. Led the workflow improvements that put AI into how the clinic runs, clinical and administrative.</p></div>
         <div><div class="role-head"><h3>Bupa <span>remote MSK triage physiotherapist</span></h3><span class="when">2025 to 2026</span></div>
-          <p>Triage and caseload management for national insurer services, inside Meddbase and Citrix. Taking part in Bupa Accelerate 2026, the internal AI hack, and forked StrydeOS into StrydeLens, a KPI dashboard for the internal team.</p></div>
+          <p>Triage and caseload management for national insurer services, inside Meddbase and Citrix. Took part in Bupa Accelerate 2026, the internal AI hack, and forked StrydeOS into StrydeLens, a KPI dashboard for the internal team.</p></div>
         <div><div class="role-head"><h3>Square Health <span>remote MSK physiotherapist, independent contractor</span></h3><span class="when">2023 to 2025</span></div>
           <p>Triage and rehabilitation service via telemedicine across several insurer brands.</p></div>
         <div><div class="role-head"><h3>CodeVerse <span>business development manager</span></h3><span class="when">2022 to 2023</span></div>
@@ -345,10 +351,14 @@ footer{padding:28px 0 48px;color:var(--mute);font-size:13px;display:flex;justify
     <h2 class="rv"><span class="n">02</span>products, with receipts</h2>
     <div>
       <a class="proj rv" href="https://strydeos.com" data-k="0"><canvas aria-hidden="true"></canvas><div><h3>StrydeOS <small>live, two clinics</small></h3><p>Voice agent, patient intelligence and evidence on one clinic platform.</p></div><div class="rc"><span class="num">5,264</span><span>tests in the platform suite</span></div></a>
-      <a class="proj rv" href="https://github.com/mrshippers/evidence" data-k="4"><canvas aria-hidden="true"></canvas><div><h3>Evidence <small>open source</small></h3><p>Cited clinical answers from local models. The failing metric is published too.</p></div><div class="rc"><span class="num">100%</span><span>red-flag recall, misses published</span></div></a>
+      <a class="proj rv" href="https://github.com/mrshippers/evidence" data-k="4"><canvas aria-hidden="true"></canvas><div><h3>Evidence <small>model distillation, open source</small></h3><p>Distilling a clinician’s reasoning from a large teacher into a 3B on-device student. 100% red-flag recall, and the failing metrics are published too.</p></div><div class="rc"><span class="num">500</span><span>curated teacher examples</span></div></a>
+      <div class="proj rv" data-k="-1"><canvas aria-hidden="true"></canvas><div><h3>Ava evals <small>LLM judge, sabotage gate</small></h3><p>Deletes the escalation rules from the voice agent’s prompt and checks the harness notices. A deterministic check sits under the judge, because the judge alone misses.</p></div><div class="rc"><span class="num">5 of 9</span><span>sabotaged red flags the judge caught alone</span></div></div>
+      <div class="proj rv" data-k="-1"><canvas aria-hidden="true"></canvas><div><h3>TradeMind <small>iOS, client build</small></h3><p>The business side of an electrician’s week: calls, jobs, quotes, invoices, certificates, payment.</p></div><div class="rc"><span class="num">10</span><span>screens designed before any app code</span></div></div>
       <a class="proj rv" href="https://peoples-of-africa.pages.dev" data-k="-1"><canvas aria-hidden="true"></canvas><div><h3>Peoples of Africa <small>WebGL, open source</small></h3><p>A 3D terrain diorama of 835 ethnographic groups joined across three academic datasets.</p></div><div class="rc"><span class="num">6.7&times;</span><span>faster load, 37s to 5.5s</span></div></a>
-      <a class="proj rv" href="https://injury-time.vercel.app" data-k="-1"><canvas aria-hidden="true"></canvas><div><h3>Injury Time <small>Next.js, Supabase, R3F</small></h3><p>Football management for non-league clubs: squad load, injury risk, readiness.</p></div><div class="rc"><span class="num">16</span><span>PRs merged in under three days</span></div></a>
+      <div class="proj rv" data-k="-1"><canvas aria-hidden="true"></canvas><div><h3>The Boroughs <small>WebGPU, in progress</small></h3><p>A driving game on real London street geometry. A film opens and hands you the wheel with no cut.</p></div><div class="rc"><span class="num">5</span><span>boroughs, joined by link roads</span></div></div>
       <div class="proj rv" data-k="-1"><canvas aria-hidden="true"></canvas><div><h3>Driiva <small>insurtech, client build</small></h3><p>Web and mobile over one identity layer. Insurer and Stripe webhooks hardened for production.</p></div><div class="rc"><span class="num">535</span><span>tests green at cutover</span></div></div>
+      <a class="proj rv" href="https://github.com/mrshippers/injury-time" data-k="-1"><canvas aria-hidden="true"></canvas><div><h3>Injury Time <small>Next.js, Supabase, R3F</small></h3><p>Football management for non-league clubs: squad load, injury risk, readiness.</p></div><div class="rc"><span class="num">16</span><span>PRs merged in under three days</span></div></a>
+      <a class="proj rv" href="https://github.com/mrshippers/sillage" data-k="-1"><canvas aria-hidden="true"></canvas><div><h3>Sillage <small>React 19, three.js, Capacitor</small></h3><p>A fragrance wardrobe that keeps its data on the device: shelf, wear diary, pairing by chemistry.</p></div><div class="rc"><span class="num">5</span><span>tabs, one local store</span></div></a>
     </div>
   </div>
 
@@ -375,43 +385,65 @@ footer{padding:28px 0 48px;color:var(--mute);font-size:13px;display:flex;justify
 
 </section>
 
-<!-- CRAFT -->
+<!-- CRAFT: slots marked pending hide until their file is listed in assets/manifest.json -->
 <section class="panel" id="craft" role="tabpanel" aria-labelledby="t-craft" hidden>
   <article class="piece wide">
+    <div class="frame">
+      <div class="chrome"><span class="url">3D rendering</span></div>
+      <div class="stage"><div class="ticker" tabindex="0" aria-label="3D rendering, scrolling: new boots, Halyard R7, then Citrus Jelly. Point at one to run it live.">
+        <div class="track">
+          <figure class="dark" data-play="boots/"><a href="boots/"><img src="assets/boots.jpg" alt="New boots: a left and right white laceless football boot with red stripes, floating over floodlit grass. Opens the boots" loading="lazy"><figcaption>new boots</figcaption></a></figure>
+          <figure class="dark" data-play="https://shippersstudio.io/demos/halyard/"><a href="https://shippersstudio.io/demos/halyard/"><img src="assets/halyard.jpg" alt="Halyard R7: a field radio on a turned plinth, tuned to 96.40 FM. Opens Halyard" loading="lazy"><figcaption>halyard r7</figcaption></a></figure>
+          <figure class="" data-play="citrus-jelly/"><a href="citrus-jelly/"><img src="assets/jelly.jpg" alt="Citrus Jelly: a gummy orange slice pulled up by its rind. Opens Citrus Jelly" loading="lazy"><figcaption>citrus jelly</figcaption></a></figure>
+          <figure class="dark" aria-hidden="true" data-play="boots/"><a href="boots/" tabindex="-1"><img src="assets/boots.jpg" alt="" loading="lazy"><figcaption>new boots</figcaption></a></figure>
+          <figure class="dark" aria-hidden="true" data-play="https://shippersstudio.io/demos/halyard/"><a href="https://shippersstudio.io/demos/halyard/" tabindex="-1"><img src="assets/halyard.jpg" alt="" loading="lazy"><figcaption>halyard r7</figcaption></a></figure>
+          <figure class="" aria-hidden="true" data-play="citrus-jelly/"><a href="citrus-jelly/" tabindex="-1"><img src="assets/jelly.jpg" alt="" loading="lazy"><figcaption>citrus jelly</figcaption></a></figure>
+        </div>
+      </div></div>
+    </div>
+    <div class="cap">
+      <div><h3>3D rendering</h3>
+      <p class="what">Three objects, no modelling package. <span class="pt">Point at one and it runs.</span><span class="tp">Tap one to run it.</span></p>
+      <p class="gos"><a class="go" href="boots/">Open the boots</a><a class="go" href="https://shippersstudio.io/demos/halyard/">Open Halyard</a><a class="go" href="citrus-jelly/">Open Citrus Jelly</a></p></div>
+      <dl><dt>New boots</dt><dd>My own pair. Mesh measured off photographs, stripes and print as signed-distance masks, 150,000 blades of grass with the contact shadow in the shader. Three.js</dd><dt>Halyard R7</dt><dd>A field radio you tune by moving across it. Takes apart, plays. Three.js</dd><dt>Citrus Jelly</dt><dd>2,496 tetrahedra, volume-preserving soft body. WebGPU, WGSL</dd></dl>
+    </div>
+  </article>
+
+  <article class="piece">
     <div class="frame">
       <div class="chrome"><span class="url">peoples-of-africa.pages.dev</span><button data-live="https://peoples-of-africa.pages.dev">Open live here</button></div>
       <div class="stage"><video src="assets/africa.mp4" poster="assets/africa-poster.jpg" muted loop playsinline preload="none" aria-label="Recording: orbiting and zooming the 3D map of Africa"></video></div>
     </div>
     <div class="cap">
       <div><h3>Peoples of Africa</h3>
-      <p class="what">A cartographic diorama of the continent's peoples, after the 1971 National Geographic pair. Drag to orbit, scroll to fall into the terrain.</p>
-      <a class="go" href="https://peoples-of-africa.pages.dev">Open full screen</a></div>
+      <p class="what">A terrain map of the continent’s peoples, after the 1971 National Geographic pair. Drag to orbit, scroll to drop in.</p></div>
       <dl><dt>Built with</dt><dd>Three.js, custom terrain shaders, three academic datasets</dd><dt>Detail</dt><dd>Labels set along their regions and laid out as the camera settles</dd><dt>Speed</dt><dd>Load staged from 37s to 5.5s to interactive</dd></dl>
+      <a class="go" href="https://peoples-of-africa.pages.dev">Open full screen</a>
     </div>
   </article>
 
-  <!-- slots: each hides until its file is listed in assets/manifest.json -->
   <article class="piece">
     <div class="frame">
-      <div class="chrome"><span class="url">3D rendering</span></div>
-      <div class="stage"><div class="ticker" tabindex="0" aria-label="3D rendering, scrolling: Halyard R7, Citrus Jelly, then new boots. Pause by pointing at it.">
-        <div class="track">
-          <figure class="dark"><a href="https://shippersstudio.io/demos/halyard/"><img src="assets/halyard.jpg" alt="Halyard R7: a field radio on a turned plinth, tuned to 96.40 FM. Opens Halyard" loading="lazy"><figcaption>halyard r7</figcaption></a></figure>
-          <figure><a href="citrus-jelly/"><img src="assets/jelly.jpg" alt="Citrus Jelly: a gummy orange slice pulled up by its rind, the flesh narrowing, segments, membranes and bubbles stretching with it. Opens Citrus Jelly" loading="lazy"><figcaption>citrus jelly</figcaption></a></figure>
-          <figure class="dark"><a href="boots/"><img src="assets/boots.jpg" alt="New boots: a left and right white laceless football boot with red stripes, floating over floodlit grass. Opens the boots" loading="lazy"><figcaption>new boots</figcaption></a></figure>
-          <figure class="dark" aria-hidden="true"><a href="https://shippersstudio.io/demos/halyard/" tabindex="-1"><img src="assets/halyard.jpg" alt="" loading="lazy"><figcaption>halyard r7</figcaption></a></figure>
-          <figure aria-hidden="true"><a href="citrus-jelly/" tabindex="-1"><img src="assets/jelly.jpg" alt="" loading="lazy"><figcaption>citrus jelly</figcaption></a></figure>
-          <figure class="dark" aria-hidden="true"><a href="boots/" tabindex="-1"><img src="assets/boots.jpg" alt="" loading="lazy"><figcaption>new boots</figcaption></a></figure>
-        </div>
-      </div></div>
+      <div class="chrome"><span class="url">the boroughs, w10</span></div>
+      <div class="stage"><video src="assets/boroughs.mp4" poster="assets/boroughs-poster.jpg" muted loop playsinline preload="none" aria-label="Recording: driving the Westway at night in the rain"></video></div>
     </div>
     <div>
-      <h3>3D rendering</h3>
-      <p class="what">I like seeing a thing properly before it exists, and I'm fussy about how it reads. Surfaces come first: the fibres on a court, the gloss on a casing, a shader that looks like the material instead of like a computer. Then truth to the source: real dimensions, real colours, nothing invented to fill a gap.</p>
-      <p class="what">Halyard R7 and Citrus Jelly are objects made entirely in code. Halyard is a field radio you can tune by moving across the page, take apart and hear. The jelly is 2,496 tetrahedra that keep their volume, so the flesh narrows when you pull it and wobbles back when you let go.</p>
-      <p class="what">The boots are my own pair, a left and a right you can turn over. Their shape is measured off photographs of the real boot and the photographs are laid back onto it, so the stripes, stitching and soleplate are the real ones.</p>
-      <dl><dt>Built with</dt><dd>Three.js for the radio, WebGPU and WGSL for the jelly, one HTML file each</dd><dt>Detail</dt><dd>The segments, membranes and bubbles sit inside the flesh, so they stretch with it</dd></dl>
-      <p class="gos"><a class="go" href="https://shippersstudio.io/demos/halyard/">Open Halyard</a><a class="go" href="citrus-jelly/">Open Citrus Jelly</a><a class="go" href="boots/">Open the boots</a></p>
+      <h3>The Boroughs</h3>
+      <p class="what">A driving game on real London street geometry. A film opens, the camera settles behind the car, and the controls are yours.</p>
+      <dl><dt>Built with</dt><dd>Three.js on WebGPU, WebAudio, OpenStreetMap data</dd><dt>Budget</dt><dd>Screen-space wet reflections and temporal anti-aliasing at a locked 30fps</dd></dl>
+    </div>
+  </article>
+
+  <article class="piece">
+    <div class="frame">
+      <div class="chrome"><span class="url">dpsfilm.netlify.app</span><button data-live="https://dpsfilm.netlify.app">Open live here</button></div>
+      <div class="stage"><video src="assets/dpsfilm.mp4" poster="assets/dpsfilm-poster.jpg" muted loop playsinline preload="none" aria-label="Recording: the dpsfilm logo, the wordmark on a 3D camera, rolls one full turn forward while an orange line runs into the camera's lit tally lamp"></video></div>
+    </div>
+    <div>
+      <h3>dpsfilm</h3>
+      <p class="what">Client site for a London football and fashion photographer. The WebGL sky samples its colour from the frame on screen.</p>
+      <dl><dt>Built with</dt><dd>Hand-built HTML, WebGL, three.js, GSAP, Netlify</dd><dt>Detail</dt><dd>One orange line runs from the headline's full stop to the tally lamp on the 3D camera in the footer</dd></dl>
+      <a class="go" href="https://dpsfilm.netlify.app">Visit dpsfilm</a>
     </div>
   </article>
 
@@ -422,7 +454,7 @@ footer{padding:28px 0 48px;color:var(--mute);font-size:13px;display:flex;justify
     </div>
     <div>
       <h3>A clinic renovation</h3>
-      <p class="what">Our clinic's ground floor, split from one treatment room into two before a wall moved. I modelled it from my hand sketch so the clinic and the landlord could walk the rooms and agree where everything goes. Real dimensions and finishes, room to walk round the couch, and nothing parked in front of a door.</p>
+      <p class="what">One treatment room split into two, modelled to real dimensions before a wall moved.</p>
       <dl><dt>Built with</dt><dd>Blender from a plan file, Cycles light baked into atlases, a Three.js viewer you can walk, fly over or see in 360</dd><dt>Detail</dt><dd>The build fails if anything we agreed to take out comes back into the model</dd></dl>
     </div>
   </article>
@@ -434,47 +466,8 @@ footer{padding:28px 0 48px;color:var(--mute);font-size:13px;display:flex;justify
     </div>
     <div>
       <h3>Padel</h3>
-      <p class="what">A padel hall for a friend's venue, built to be walked before any of it exists. Two courts with a lane between, spectator tiers, a lounge, a bar and a self check-in kiosk. The court fibres and the glass had to read as real at walking pace.</p>
+      <p class="what">A two-court hall for a friend’s venue, walkable before it exists.</p>
       <dl><dt>Built with</dt><dd>Blender, Cycles light baked into texture atlases, a Three.js walk-through</dd><dt>Detail</dt><dd>No live lights in the browser, which took it from 21 frames a second to 60</dd></dl>
-    </div>
-  </article>
-
-  <article class="piece">
-    <div class="frame">
-      <div class="chrome"><span class="url">dpsfilm.netlify.app</span><button data-live="https://dpsfilm.netlify.app">Open live here</button></div>
-      <div class="stage"><video src="assets/dpsfilm.mp4" poster="assets/dpsfilm-poster.jpg" muted loop playsinline preload="none" aria-label="Recording: the dpsfilm logo, the wordmark on a 3D camera, rolls one full turn forward while an orange line runs into the camera's lit tally lamp"></video></div>
-    </div>
-    <div>
-      <h3>dpsfilm</h3>
-      <p class="what">A client site for a London photographer and cinematographer who shoots football and fashion. His frames roll through a curved cinema screen on the home page, a tournament in Antalya scrolls from dusk into floodlights, and the sky behind it all shifts to match the photograph on screen.</p>
-      <dl><dt>Built with</dt><dd>Hand-built HTML, WebGL, three.js, GSAP, Netlify</dd><dt>Detail</dt><dd>One orange line runs from the headline's full stop to the tally lamp on the 3D camera in the footer</dd></dl>
-      <a class="go" href="https://dpsfilm.netlify.app">Visit dpsfilm</a>
-    </div>
-  </article>
-
-  <article class="piece">
-    <div class="frame">
-      <div class="chrome"><span class="url">shippersstudio.io</span><button data-live="https://shippersstudio.io">Open live here</button></div>
-      <div class="stage"><img src="assets/shippers.jpg" alt="Shippers Studio, selected work: a point-cloud planet behind the headline the work, minus the logos, over three project cards" loading="lazy" data-px></div>
-    </div>
-    <div>
-      <h3>Shippers Studio</h3>
-      <p class="what">The studio site, running as a live A/B test: two hero builds with the same copy, measured first-party with no cookies. 92,000 points settle into a new shape at each section as you scroll.</p>
-      <dl><dt>Built with</dt><dd>WebGL2 and raw GLSL, GSAP, hand-set type</dd><dt>Under it</dt><dd>Structured data, Search Console on every domain, field notes written to rank</dd></dl>
-      <a class="go" href="https://shippersstudio.io">Visit shippersstudio.io</a>
-    </div>
-  </article>
-
-  <article class="piece" id="wr">
-    <div class="frame">
-      <div class="chrome"><span class="url">joai.pages.dev/week-resolved</span><button data-live="week-resolved/">Open live here</button></div>
-      <div class="stage"><img src="assets/week-resolved.jpg" alt="The week, resolved, edition 2.8: every commit of the week as a tape, one mark per commit and a lane per repository, Friday the busiest with 49, one StrydeOS commit read out underneath" loading="lazy" data-px></div>
-    </div>
-    <div>
-      <h3>The week, resolved</h3>
-      <p class="what">My engineering write-up, built by a scheduled agent run from git across seventeen repositories. Each act reads one fix from its diff and says whether it was checked in code or in production. It closes on what is still wrong, including its own last count.</p>
-      <dl><dt>Built with</dt><dd>Python over fresh git clones, hand-set HTML and SVG, a scheduled Claude Code run</dd><dt>Detail</dt><dd>Point at any mark on the tape to read the commit under it</dd></dl>
-      <a class="go" href="week-resolved/">Read edition 2.8</a>
     </div>
   </article>
 
@@ -503,46 +496,8 @@ footer{padding:28px 0 48px;color:var(--mute);font-size:13px;display:flex;justify
     </div>
     <div>
       <h3>StrydeOS patient state</h3>
-      <p class="what">The platform once had four different definitions of a patient who had drifted away, and one of them depended on whether we had texted the patient lately. Now one function decides. The clinic board, the patient messages, the review ask and Ava all import it.</p>
-      <p class="what">Each patient is measured against their own gap between visits, not a fixed number of days. A course only counts as finished once a clinician confirms it. Until then it reads "likely finished", because clinicians almost never record a discharge.</p>
+      <p class="what">One pure function replaced four definitions of a lapsed patient. Each patient is measured against their own visit interval, and a course only finishes when a clinician confirms it.</p>
       <dl><dt>Built with</dt><dd>TypeScript, imported by 16 modules, 11 tests on the rule itself</dd><dt>Detail</dt><dd>Every result carries one plain sentence saying why, so a surprising state can be read instead of debugged</dd></dl>
-    </div>
-  </article>
-
-  <article class="piece pending">
-    <div class="frame">
-      <div class="chrome"><span class="url">app icons</span></div>
-      <div class="stage"><img data-src="assets/icons.jpg" alt="Three home-screen icons, each shown large and at 64 and 32 pixels: a scent trail for Sillage, a clapper board for Slate, the aperture for Shippers" data-px></div>
-    </div>
-    <div>
-      <h3>App icons</h3>
-      <p class="what">Home-screen icons for three of my apps: a scent trail for Sillage, a clapper board for Slate and the aperture for Shippers. Each one is drawn once in SVG and exported to every size a phone or browser needs.</p>
-      <dl><dt>Built with</dt><dd>SVG, Playwright for the exports</dd><dt>Detail</dt><dd>Every icon is fully opaque, because iOS fills transparent corners with black</dd></dl>
-    </div>
-  </article>
-
-  <article class="piece">
-    <div class="frame">
-      <div class="chrome"><span class="url">injury-time.vercel.app</span><button data-live="https://injury-time.vercel.app">Open live here</button></div>
-      <div class="stage"><img src="assets/injury.jpg" alt="Injury Time hub for Belstone: 27 points with a season chart against promotion pace" loading="lazy" data-px></div>
-    </div>
-    <div>
-      <h3>Injury Time</h3>
-      <p class="what">Football management for non-league clubs. The hub opens with one sentence on where the season stands, then plots the club's points against the pace needed for promotion and the play-offs.</p>
-      <dl><dt>Built with</dt><dd>Next.js, Supabase, React Three Fiber</dd><dt>Detail</dt><dd>A real club's season is read-only. Switch to the demo club to try every feature.</dd></dl>
-      <a class="go" href="https://injury-time.vercel.app">Open the hub</a>
-    </div>
-  </article>
-
-  <article class="piece pending">
-    <div class="frame">
-      <div class="chrome"><span class="url">room scan viewer</span></div>
-      <div class="stage"><img data-src="assets/splat.jpg" alt="A gaussian splat scan of a room, viewed from inside" data-px></div>
-    </div>
-    <div>
-      <h3>Room scan viewer</h3>
-      <p class="what">A gaussian splat viewer for phone scans of real rooms. Orbit it or walk it, drop a scan on it, share it with a link. The first real capture is a clinic, so a prospective patient can see the treatment room before they book.</p>
-      <dl><dt>Built with</dt><dd>PlayCanvas gsplat, single HTML file, SOG and PLY input</dd><dt>Detail</dt><dd>Progress bar wired to the engine's real load events, not a timer</dd></dl>
     </div>
   </article>
 
@@ -554,9 +509,71 @@ footer{padding:28px 0 48px;color:var(--mute);font-size:13px;display:flex;justify
     </div>
     <div>
       <h3>TradeMind</h3>
-      <p class="what">An electrician talks a job in from the van. The certificate drafts itself and is held until the customer pays.</p>
-      <p class="what">Designed before a line of app code: a ten-screen kit, the wordmark and monogram, colour and type tokens, and a brand book with the don'ts written down. The build inherited all of it.</p>
+      <p class="what">A business app for UK electricians. Ten screens, tokens and a brand book came before the app code.</p>
       <dl><dt>Built with</dt><dd>Expo, Supabase, ElevenLabs Scribe, Claude, Stripe Connect</dd><dt>Detail</dt><dd>One amber, used only for the thing to press. In the wordmark it is the full stop.</dd></dl>
+    </div>
+  </article>
+
+  <article class="piece">
+    <div class="frame">
+      <div class="chrome"><span class="url">shippersstudio.io</span><button data-live="https://shippersstudio.io">Open live here</button></div>
+      <div class="stage"><img src="assets/shippers.jpg" alt="Shippers Studio, selected work: a point-cloud planet behind the headline the work, minus the logos, over three project cards" loading="lazy" data-px></div>
+    </div>
+    <div>
+      <h3>Shippers Studio</h3>
+      <p class="what">The studio site. 92,000 points re-form at each section, under a live first-party A/B test with no cookies.</p>
+      <dl><dt>Built with</dt><dd>WebGL2 and raw GLSL, GSAP, hand-set type</dd><dt>Under it</dt><dd>Structured data, Search Console on every domain, field notes written to rank</dd></dl>
+      <a class="go" href="https://shippersstudio.io">Visit shippersstudio.io</a>
+    </div>
+  </article>
+
+  <article class="piece" id="wr">
+    <div class="frame">
+      <div class="chrome"><span class="url">joai.pages.dev/week-resolved</span><button data-live="week-resolved/">Open live here</button></div>
+      <div class="stage"><img src="assets/week-resolved.jpg" alt="The week, resolved, edition 2.8: every commit of the week as a tape, one mark per commit and a lane per repository, Friday the busiest with 49, one StrydeOS commit read out underneath" loading="lazy" data-px></div>
+    </div>
+    <div>
+      <h3>The week, resolved</h3>
+      <p class="what">A scheduled agent reads the week’s diffs across seventeen repositories and publishes what was fixed, what was checked and what is still wrong.</p>
+      <dl><dt>Built with</dt><dd>Python over fresh git clones, hand-set HTML and SVG, a scheduled Claude Code run</dd><dt>Detail</dt><dd>Point at any mark on the tape to read the commit under it</dd></dl>
+      <a class="go" href="week-resolved/">Read edition 2.8</a>
+    </div>
+  </article>
+
+  <article class="piece">
+    <div class="frame">
+      <div class="chrome"><span class="url">injury time, the hub</span></div>
+      <div class="stage"><img src="assets/injury.jpg" alt="Injury Time hub for Belstone: 27 points with a season chart against promotion pace" loading="lazy" data-px></div>
+    </div>
+    <div>
+      <h3>Injury Time</h3>
+      <p class="what">Football management for non-league clubs: points plotted against promotion pace.</p>
+      <dl><dt>Built with</dt><dd>Next.js, Supabase, React Three Fiber</dd></dl>
+      <a class="go" href="https://github.com/mrshippers/injury-time">Read the source</a>
+    </div>
+  </article>
+
+  <article class="piece pending">
+    <div class="frame">
+      <div class="chrome"><span class="url">app icons</span></div>
+      <div class="stage"><img data-src="assets/icons.jpg" alt="Three home-screen icons, each shown large and at 64 and 32 pixels: a scent trail for Sillage, a clapper board for Slate, the aperture for Shippers" data-px></div>
+    </div>
+    <div>
+      <h3>App icons</h3>
+      <p class="what">Three home-screen icons, each drawn once in SVG and exported to every size.</p>
+      <dl><dt>Built with</dt><dd>SVG, Playwright for the exports</dd><dt>Detail</dt><dd>Every icon is fully opaque, because iOS fills transparent corners with black</dd></dl>
+    </div>
+  </article>
+
+  <article class="piece pending">
+    <div class="frame">
+      <div class="chrome"><span class="url">room scan viewer</span></div>
+      <div class="stage"><img data-src="assets/splat.jpg" alt="A gaussian splat scan of a room, viewed from inside" data-px></div>
+    </div>
+    <div>
+      <h3>Room scan viewer</h3>
+      <p class="what">A gaussian splat viewer for phone scans of real rooms.</p>
+      <dl><dt>Built with</dt><dd>PlayCanvas gsplat, single HTML file, SOG and PLY input</dd><dt>Detail</dt><dd>Progress bar wired to the engine's real load events, not a timer</dd></dl>
     </div>
   </article>
 
@@ -765,6 +782,22 @@ footer{padding:28px 0 48px;color:var(--mute);font-size:13px;display:flex;justify
   document.querySelectorAll('.ticker').forEach(t => {
     const fit = () => t.style.setProperty('--tw', Math.round(t.clientWidth * 0.86) + 'px');
     fit(); new ResizeObserver(fit).observe(t);
+  });
+
+  /* point at a render and it runs, in place: the page loads at desktop width, scaled to the slide. Ours take the pointer; a page on another
+     domain only plays, because it would swallow the scroll wheel. Waits a beat so passing over one while scrolling loads nothing. */
+  if (matchMedia('(hover: hover)').matches) document.querySelectorAll('[data-play]').forEach(fig => {
+    let wait, f;
+    fig.addEventListener('pointerenter', () => { clearTimeout(wait); wait = setTimeout(() => {
+      if (f) return;
+      f = document.createElement('iframe'); f.className = 'play'; f.tabIndex = -1; f.title = 'Live: ' + fig.querySelector('figcaption').textContent;
+      const b = fig.getBoundingClientRect(), k = b.width / 1280;
+      f.style.cssText = 'width:1280px;height:' + Math.ceil(b.height / k) + 'px;max-width:none;transform:scale(' + k + ')';
+      if (/^https?:/.test(fig.dataset.play)) f.style.pointerEvents = 'none';
+      const me = f; f.onload = () => setTimeout(() => me.classList.add('on'), 700);
+      f.src = fig.dataset.play; fig.appendChild(f);
+    }, 250); });
+    fig.addEventListener('pointerleave', () => { clearTimeout(wait); wait = setTimeout(() => { f?.remove(); f = null; }, 300); });
   });
 
   /* swap a recording for the live site, in place */

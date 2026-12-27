@@ -16,6 +16,7 @@ for (const [w, h, x, y, z, k] of [[9, 1.1, 0, 7, 2.5, 26], [9, .7, 0, 6, -4, 16]
 scene.environment = new T.PMREMGenerator(r).fromScene(room, .02).texture; scene.environmentIntensity = .55;
 const cam = new T.PerspectiveCamera(32, 1, .05, 300), orbit = new OrbitControls(cam, r.domElement);
 Object.assign(orbit, { enableDamping: true, dampingFactor: .06, enablePan: false, minDistance: .7, maxDistance: 5.5, maxPolarAngle: 1.62, autoRotate: !calm, autoRotateSpeed: .7 });
+const framed = self !== top; if (framed) orbit.enableZoom = false;   // inside another page: a step back, and the wheel keeps scrolling that page
 
 const spot = (color, power, x, y, z, shadow) => { const l = new T.SpotLight(color, power, 0, .3, .5, 1.2); l.position.set(x, y, z); l.target.position.set(0, 0, 0);
   if (shadow) { l.castShadow = true; l.shadow.mapSize.set(2048, 2048); l.shadow.bias = -.0004; l.shadow.radius = 4; l.shadow.camera.near = 4; l.shadow.camera.far = 40; } scene.add(l, l.target); };
@@ -27,7 +28,7 @@ scene.add(makePitch(small ? 60000 : 150000), makeGoal(GOAL.z, GOAL.w, GOAL.h), m
 /* The pair: right boot then left, toes towards the goal. LIFT is how far they float off the grass, APART the gap between their middles. */
 const LIFT = .13, APART = .47, MID = .19, boots = await loadBoots(r.capabilities.getMaxAnisotropy()); scene.add(...boots);
 const LOOK = new T.Vector3(0, .30, -.04), START = small ? new T.Vector3(2.3, 1.6, -2.4) : new T.Vector3(1.28, .84, -1.42);
-cam.position.copy(START); orbit.target.copy(LOOK);
+cam.position.copy(START); if (framed) cam.position.lerp(LOOK, -.22); orbit.target.copy(LOOK);
 
 let roll = 0, showSole = false, t0 = 0, last = 0;
 function update(dt) { // hover; when asked for the soles both boots roll over about their own middles
