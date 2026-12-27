@@ -316,7 +316,7 @@ footer{padding:28px 0 48px;color:var(--mute);font-size:13px;display:flex;justify
           <li><b>Ava</b> answers the clinic phone. Twilio into ElevenLabs conversational AI running Claude, with tool calls into a TypeScript booking layer that writes to Cliniko and WriteUpp.</li>
           <li><b>Outreach</b> finds, checks and emails UK MSK clinics, three emails at most. The same repo runs a QA agent that tests production three times a day, triages the failure and opens the fix as a PR.</li>
           <li><b>Pulse</b> sorts patients into lifecycle cohorts, scores drop-off risk and runs re-engagement on whatever channel each patient actually replies to. Measured against a randomised holdout, so the number it reports is a real one.</li>
-          <li><b>Evidence</b> is model distillation. A large teacher model drafts how a senior MSK clinician reasons, and I curate it into 500 training examples: 450 to train, 50 held out. The student is a 3B open-weight model, LoRA r=16, sized for an 8GB machine. Retrieval sits beside it for the facts, and citations are built in code.</li>
+          <li><b>Evidence</b> is model distillation. A large teacher model drafts how a senior MSK clinician reasons, and I curate it into 500 training examples: 450 to train, 50 held out. The dataset and the LoRA recipe (r=16) are done. The training run into a small open-weight student, sized for an 8GB machine, is next. Retrieval sits beside it for the facts, and citations are built in code.</li>
           <li><b>The release gate.</b> Ava passed go-live on strict terms: 898 simulated calls across the fleet run, 97.4% passed, zero critical faults. The gate is 95% with zero critical. Under it, nothing ships.</li>
           <li><b>The frontend</b> is Next.js, React and TypeScript on a typed token layer, so every surface retints from one palette. Contrast audited in both themes.</li>
         </ul>
@@ -351,7 +351,7 @@ footer{padding:28px 0 48px;color:var(--mute);font-size:13px;display:flex;justify
     <h2 class="rv"><span class="n">02</span>products, with receipts</h2>
     <div>
       <a class="proj rv" href="https://strydeos.com" data-k="0"><canvas aria-hidden="true"></canvas><div><h3>StrydeOS <small>live, two clinics</small></h3><p>Voice agent, patient intelligence and evidence on one clinic platform.</p></div><div class="rc"><span class="num">5,264</span><span>tests in the platform suite</span></div></a>
-      <a class="proj rv" href="https://github.com/mrshippers/evidence" data-k="4"><canvas aria-hidden="true"></canvas><div><h3>Evidence <small>model distillation, open source</small></h3><p>Distilling a clinician’s reasoning from a large teacher into a 3B on-device student. 100% red-flag recall, and the failing metrics are published too.</p></div><div class="rc"><span class="num">500</span><span>curated teacher examples</span></div></a>
+      <a class="proj rv" href="https://github.com/mrshippers/evidence" data-k="4"><canvas aria-hidden="true"></canvas><div><h3>Evidence <small>model distillation, open source</small></h3><p>A clinician’s reasoning, drafted by a large teacher and curated to train a small on-device student. Dataset built, training run next. The app today: 100% red-flag recall, and the failing metrics are published too.</p></div><div class="rc"><span class="num">500</span><span>curated teacher examples</span></div></a>
       <div class="proj rv" data-k="-1"><canvas aria-hidden="true"></canvas><div><h3>Ava evals <small>LLM judge, sabotage gate</small></h3><p>Deletes the escalation rules from the voice agent’s prompt and checks the harness notices. A deterministic check sits under the judge, because the judge alone misses.</p></div><div class="rc"><span class="num">5 of 9</span><span>sabotaged red flags the judge caught alone</span></div></div>
       <div class="proj rv" data-k="-1"><canvas aria-hidden="true"></canvas><div><h3>TradeMind <small>iOS, client build</small></h3><p>The business side of an electrician’s week: calls, jobs, quotes, invoices, certificates, payment.</p></div><div class="rc"><span class="num">10</span><span>screens designed before any app code</span></div></div>
       <a class="proj rv" href="https://peoples-of-africa.pages.dev" data-k="-1"><canvas aria-hidden="true"></canvas><div><h3>Peoples of Africa <small>WebGL, open source</small></h3><p>A 3D terrain diorama of 835 ethnographic groups joined across three academic datasets.</p></div><div class="rc"><span class="num">6.7&times;</span><span>faster load, 37s to 5.5s</span></div></a>
@@ -368,7 +368,7 @@ footer{padding:28px 0 48px;color:var(--mute);font-size:13px;display:flex;justify
       <div class="rv"><h3>Frontend</h3><p>React, Next.js, TypeScript, Tailwind, Three.js and React Three Fiber, motion design, accessible interfaces.</p></div>
       <div class="rv"><h3>Agent systems</h3><p>Tool-using agents, orchestration across a fleet, memory between runs, prompt and context design.</p></div>
       <div class="rv"><h3>Evaluation</h3><p>Release-gating harnesses, simulated callers, red-flag recall testing, contract tests on every schema.</p></div>
-      <div class="rv"><h3>Models and data</h3><p>RAG on sqlite-vec, local open-weight models, distillation and LoRA fine-tuning, MCP servers.</p></div>
+      <div class="rv"><h3>Models and data</h3><p>RAG on sqlite-vec, local open-weight models, distillation datasets and LoRA recipes, MCP servers.</p></div>
       <div class="rv"><h3>Voice</h3><p>Twilio, ElevenLabs conversational AI, webhook tool design, practice-management booking integrations.</p></div>
       <div class="rv"><h3>Platform</h3><p>Firebase, Firestore, Postgres, Supabase, Vercel, Cloudflare, GitHub CI/CD, GDPR documentation.</p></div>
     </div>
@@ -390,12 +390,12 @@ footer{padding:28px 0 48px;color:var(--mute);font-size:13px;display:flex;justify
   <article class="piece wide">
     <div class="frame">
       <div class="chrome"><span class="url">3D rendering</span></div>
-      <div class="stage"><div class="ticker" tabindex="0" aria-label="3D rendering, scrolling: new boots, Halyard R7, then Citrus Jelly. Point at one to run it live.">
+      <div class="stage"><div class="ticker" tabindex="0" aria-label="3D rendering, scrolling: for the players, Halyard R7, then Citrus Jelly. Point at one to run it live.">
         <div class="track">
-          <figure class="dark" data-play="boots/"><a href="boots/"><img src="assets/boots.jpg" alt="New boots: a left and right white laceless football boot with red stripes, floating over floodlit grass. Opens the boots" loading="lazy"><figcaption>new boots</figcaption></a></figure>
+          <figure class="dark" data-play="boots/"><a href="boots/"><img src="assets/boots.jpg" alt="For the players: a left and right white laceless football boot with red stripes, floating over floodlit grass. Opens the boots" loading="lazy"><figcaption>for the players</figcaption></a></figure>
           <figure class="dark" data-play="https://shippersstudio.io/demos/halyard/"><a href="https://shippersstudio.io/demos/halyard/"><img src="assets/halyard.jpg" alt="Halyard R7: a field radio on a turned plinth, tuned to 96.40 FM. Opens Halyard" loading="lazy"><figcaption>halyard r7</figcaption></a></figure>
           <figure class="" data-play="citrus-jelly/"><a href="citrus-jelly/"><img src="assets/jelly.jpg" alt="Citrus Jelly: a gummy orange slice pulled up by its rind. Opens Citrus Jelly" loading="lazy"><figcaption>citrus jelly</figcaption></a></figure>
-          <figure class="dark" aria-hidden="true" data-play="boots/"><a href="boots/" tabindex="-1"><img src="assets/boots.jpg" alt="" loading="lazy"><figcaption>new boots</figcaption></a></figure>
+          <figure class="dark" aria-hidden="true" data-play="boots/"><a href="boots/" tabindex="-1"><img src="assets/boots.jpg" alt="" loading="lazy"><figcaption>for the players</figcaption></a></figure>
           <figure class="dark" aria-hidden="true" data-play="https://shippersstudio.io/demos/halyard/"><a href="https://shippersstudio.io/demos/halyard/" tabindex="-1"><img src="assets/halyard.jpg" alt="" loading="lazy"><figcaption>halyard r7</figcaption></a></figure>
           <figure class="" aria-hidden="true" data-play="citrus-jelly/"><a href="citrus-jelly/" tabindex="-1"><img src="assets/jelly.jpg" alt="" loading="lazy"><figcaption>citrus jelly</figcaption></a></figure>
         </div>
@@ -405,7 +405,7 @@ footer{padding:28px 0 48px;color:var(--mute);font-size:13px;display:flex;justify
       <div><h3>3D rendering</h3>
       <p class="what">Three objects, no modelling package. <span class="pt">Point at one and it runs.</span><span class="tp">Tap one to run it.</span></p>
       <p class="gos"><a class="go" href="boots/">Open the boots</a><a class="go" href="https://shippersstudio.io/demos/halyard/">Open Halyard</a><a class="go" href="citrus-jelly/">Open Citrus Jelly</a></p></div>
-      <dl><dt>New boots</dt><dd>My own pair. Mesh measured off photographs, stripes and print as signed-distance masks, 150,000 blades of grass with the contact shadow in the shader. Three.js</dd><dt>Halyard R7</dt><dd>A field radio you tune by moving across it. Takes apart, plays. Three.js</dd><dt>Citrus Jelly</dt><dd>2,496 tetrahedra, volume-preserving soft body. WebGPU, WGSL</dd></dl>
+      <dl><dt>For the players</dt><dd>My own pair. Mesh measured off photographs, stripes and print as signed-distance masks, 150,000 blades of grass with the contact shadow in the shader. Three.js</dd><dt>Halyard R7</dt><dd>A field radio you tune by moving across it. Takes apart, plays. Three.js</dd><dt>Citrus Jelly</dt><dd>2,496 tetrahedra, volume-preserving soft body. WebGPU, WGSL</dd></dl>
     </div>
   </article>
 

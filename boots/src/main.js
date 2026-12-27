@@ -1,6 +1,7 @@
 import * as T from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { loadBoots } from './boot.js';
+import { makeBoard } from './board.js';
 import { makePitch, makeGoal, makeFloodlights, pitchUniforms } from './pitch.js';
 import { GOAL } from './flight.js';   // the ball and the strike are parked for now; flight.js and its test stay for when they come back
 
@@ -40,7 +41,8 @@ function update(dt) { // hover; when asked for the soles both boots roll over ab
 function size() { const w = innerWidth, h = innerHeight; r.setSize(w, h); cam.aspect = w / h; cam.fov = w < h ? 46 : 32; cam.updateProjectionMatrix(); }
 addEventListener('resize', size); size();
 orbit.addEventListener('start', () => { orbit.autoRotate = false; });
-$('sole').onclick = () => { showSole = !showSole; orbit.autoRotate = false; $('sole').setAttribute('aria-pressed', showSole); $('sole').textContent = showSole ? 'Stand them up' : 'Show the soles'; };
+const board = makeBoard($('sole'), calm);
+$('sole').onclick = () => { showSole = !showSole; orbit.autoRotate = false; $('sole').setAttribute('aria-pressed', showSole); $('sole').setAttribute('aria-label', showSole ? 'Stand them up' : 'Show the soles'); board(showSole ? 'UPPERS' : 'SOLES'); };
 r.setAnimationLoop(now => { const dt = Math.min(.033, (now - last) / 1000 || 0); last = now; if (!window.__hold) update(dt); r.render(scene, cam); });
 window.__boot = { boots, cam, orbit, update, scene, r, render: () => r.render(scene, cam) };
 document.documentElement.dataset.ready = 'true';

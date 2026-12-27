@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>new boots.</title>
+<title>for the players</title>
+<meta name="description" content="My own boots, measured off photographs and rebuilt in the browser. Drag to look round them.">
+<meta property="og:title" content="for the players"><meta property="og:image" content="https://for-the-players.vercel.app/cover.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=Plus+Jakarta+Sans:wght@700&display=swap" rel="stylesheet">
 <style>
@@ -10,12 +12,12 @@ h1{position:fixed;left:clamp(20px,4vw,56px);top:clamp(18px,4vh,44px);margin:0;fo
 .fade{position:fixed;inset:auto 0 0 0;height:15vh;background:linear-gradient(transparent,rgba(3,7,16,.7));pointer-events:none}
 .bar{position:fixed;left:clamp(20px,4vw,56px);right:clamp(20px,4vw,56px);bottom:clamp(20px,4vh,40px);display:flex;justify-content:space-between;align-items:center;gap:16px;pointer-events:none}
 .bar p{margin:0;font-size:16px;color:#dbe4f3}.bar b{color:#fff;font-weight:600;font-variant-numeric:tabular-nums}
-button{pointer-events:auto;border:0;border-radius:10px;background:#eef2f8;color:#0a1326;font:600 17px 'Hanken Grotesk',sans-serif;padding:14px 26px;cursor:pointer;min-height:48px;transition:transform .16s cubic-bezier(.2,.8,.2,1)}
-.acts{display:flex;gap:10px}.quiet{background:#13203a;color:#eef2f8;box-shadow:inset 0 0 0 1px #3a4c70}.quiet[aria-pressed=true]{box-shadow:inset 0 0 0 2px #eef2f8}
-button{white-space:nowrap}@media(max-width:700px){.bar{flex-direction:column;align-items:stretch;gap:14px}.acts button{flex:1;padding:14px 12px}}
-button:active{transform:scale(.97)}button:disabled{opacity:.45;cursor:default}button:focus-visible{outline:3px solid #4b8bf5;outline-offset:3px}
+#sole{pointer-events:auto;position:relative;padding:0;border:0;background:none;cursor:pointer;perspective:900px;border-radius:9px;-webkit-tap-highlight-color:transparent}
+#sole canvas{position:static;display:block;border-radius:9px;cursor:pointer;touch-action:manipulation;width:232px;height:80px;box-shadow:0 0 0 1px #3b414d,0 0 0 5px #14171d,0 0 0 6px #4a505c,0 18px 34px -10px rgba(0,0,0,.8);transition:transform .18s cubic-bezier(.2,.8,.2,1)}
+#sole:hover canvas{transform:translateY(-3px)}#sole:active canvas{transform:translateY(1px) scale(.985)}#sole:focus-visible{outline:3px solid #4b8bf5;outline-offset:10px}
+@media(max-width:700px){#sole canvas{width:197px;height:68px}.bar p{font-size:15px}}
 </style>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/jsm/"}}</script></head>
-<body><h1>new boots.</h1>
-<div class="fade"></div><div class="bar"><p id="note">Drag to look round them.</p><span class="acts"><button id="sole" class="quiet" aria-pressed="false">Show the soles</button></span></div>
+<body><h1>for the players</h1>
+<div class="fade"></div><div class="bar"><p id="note">Drag to look round them.</p><button id="sole" aria-pressed="false" aria-label="Show the soles"></button></div>
 <script type="module" src="./src/main.js"></script></body></html>
