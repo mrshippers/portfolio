@@ -1,22 +1,35 @@
 import * as T from 'three';
 
-const wind = { value: 0 }, push = { value: new T.Vector3(0, 0, 0) }, ballAt = { value: new T.Vector3(0, 0, 0) };
-export const pitchUniforms = { wind, push, ballAt };
+const wind = { value: 0 }, push = { value: new T.Vector3(0, 0, 0) }, ballAt = { value: new T.Vector3(0, 0, 0) }, feet = { value: [new T.Vector3(), new T.Vector3()] };   // feet: where each boot hangs (x, z) and how firmly its shadow sits (0 to 1)
+export const pitchUniforms = { wind, push, ballAt, feet };
+const MOW = '.98', hash = (x, z) => { const s = Math.sin(x * 127.1 + z * 311.7) * 43758.5453; return s - Math.floor(s); };   // mown stripes just under a metre wide, so two or three always cross the view
+const clump = (x, z) => { const i = Math.floor(x), k = Math.floor(z), f = x - i, g = z - k, u = f * f * (3 - 2 * f), v = g * g * (3 - 2 * g); return (hash(i, k) * (1 - u) + hash(i + 1, k) * u) * (1 - v) + (hash(i, k + 1) * (1 - u) + hash(i + 1, k + 1) * u) * v; };
+/* The boots hover, so nothing touches the grass. Two separate layers tie them to it, both worked out in the grass itself, blade by blade, so no blade pokes
+   up bright through its own shadow. Contact: 0.93 darker under the footprint, shaped to the sole (wide forefoot, narrow heel, round ends, toes towards -z)
+   and gone 55 mm (.19) outside its outline, inside a faint penumbra twice as wide; in that core the reflected sky is cut too and tinted green, or the patch reads as a grey film. Measured edge on,
+   the darkest grass under the boot is about 0.4 of open grass. Floodlight: a soft 0.25 patch pushed away from the main lamp at (6, 12, -3), clear of the
+   contact patch. A hidden boot casts neither (main.js). */
+const SHADE = `uniform vec3 feet[2];
+  float sole(vec2 q){ float z = -q.y, w = mix(.110, .170, smoothstep(-.24, .12, z)) * sqrt(max(1. - pow(min(abs(z) / .5, 1.), 3.), 0.)); return max(abs(q.x) - w, abs(z) - .5); }
+  float shade(vec2 p){ float k = 1.; for (int i = 0; i < 2; i++) { vec2 d = p - feet[i].xy;
+    k *= (1. - .93 * feet[i].z * (1. - smoothstep(-.03, .19, sole(d)))) * (1. - .22 * feet[i].z * (1. - smoothstep(0., .38, sole(d)))) * (1. - .25 * feet[i].z * (1. - smoothstep(.35, 1.25, length((d - vec2(-.30, .15)) / vec2(.34, .62))))); } return k; }`;
 
 export function makePitch(blades) {
   const g = new T.Group();
   const ground = new T.Mesh(new T.PlaneGeometry(240, 240).rotateX(-Math.PI / 2), new T.MeshStandardMaterial({ color: 0x1f5c2b, roughness: 1 }));
   ground.receiveShadow = true;
   ground.material.onBeforeCompile = s => {
-    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec2 vG;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvG = position.xz;');
-    s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec2 vG;
+    s.uniforms.feet = feet; s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec2 vG;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvG = position.xz;');
+    s.fragmentShader = s.fragmentShader.replace('#include <opaque_fragment>', 'outgoingLight *= mix(vec3(.30, .50, .32), vec3(1.), smoothstep(0., .50, shade(vG)));   // in shadow the reflection of the sky goes too, or the patch turns to a grey film\n#include <opaque_fragment>')
+      .replace('#include <common>', `#include <common>\nvarying vec2 vG; ${SHADE}
       float h2(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
       float n2(vec2 p){ vec2 i = floor(p), f = fract(p); f *= f * (3. - 2. * f); return mix(mix(h2(i), h2(i + vec2(1, 0)), f.x), mix(h2(i + vec2(0, 1)), h2(i + vec2(1)), f.x), f.y); }`)
+      .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance += diffuseColor.rgb * .20 * smoothstep(2.5, 8., length(vG));   // the boots have their own lamps; the rest of the pitch is under the floodlights')
       .replace('#include <map_fragment>', `#include <map_fragment>
-        float mow = smoothstep(-.06, .06, sin(vG.y * .42 + .6));
+        float mow = mix(.5, smoothstep(-.06, .06, sin(vG.y * ${MOW} + .6)), 1. - smoothstep(.25, 1.2, fwidth(vG.y)));   // the stripes run to the horizon, and melt into one tone before they can shimmer
         float a = n2(vG * 3.) * 6.2832; vec2 dir = vec2(cos(a), sin(a)), across = vec2(-dir.y, dir.x);
         float streak = n2(vec2(dot(vG, across) * 420., dot(vG, dir) * 46.)), fleck = n2(vG * 190.), near = 1. - smoothstep(.0015, .012, fwidth(vG.x) + fwidth(vG.y));
-        diffuseColor.rgb *= (.55 + .28 * mow) * (.7 + .5 * n2(vG * 9.)) * (.8 + .4 * n2(vG * .7)) * mix(1., .35 + 1.5 * streak * streak + .5 * fleck, near) * mix(.30, .55, smoothstep(3., 7., length(vG)));`);
+        diffuseColor.rgb *= (.46 + .40 * mow) * (.7 + .5 * n2(vG * 9.)) * (.8 + .4 * n2(vG * .7)) * mix(1., .35 + 1.5 * streak * streak + .5 * fleck, near) * mix(.30, .90, smoothstep(3., 6.5, length(vG))) * shade(vG);`);
   };
   g.add(ground);
   const blade = new T.BufferGeometry();
@@ -26,25 +39,28 @@ export function makePitch(blades) {
   blade.setIndex([0, 1, 3, 3, 1, 4, 1, 2, 4, 4, 2, 5, 3, 4, 6, 6, 4, 7, 4, 5, 7, 7, 5, 8, 6, 7, 9, 7, 8, 9]);
   const mat = new T.MeshStandardMaterial({ color: 0xffffff, roughness: .8, side: T.DoubleSide });
   mat.onBeforeCompile = s => {
-    s.uniforms.wind = wind; s.uniforms.push = push; s.uniforms.ballAt = ballAt;
-    s.vertexShader = 'uniform float wind; uniform vec3 push; uniform vec3 ballAt; varying float vY; varying float vAO;\n' + s.vertexShader.replace('#include <project_vertex>', `
+    s.uniforms.wind = wind; s.uniforms.push = push; s.uniforms.ballAt = ballAt; s.uniforms.feet = feet;
+    s.vertexShader = `uniform float wind; uniform vec3 push; uniform vec3 ballAt; varying float vY; varying float vAO; ${SHADE}\n` + s.vertexShader.replace('#include <project_vertex>', `
       vY = position.y;
-      float k = position.y * position.y; vec4 ip = instanceMatrix * vec4(transformed + vec3(0., 0., k * .016), 1.);   // each blade arcs over towards its tip
+      float k = position.y * position.y; vec4 ip = instanceMatrix * vec4(transformed + vec3(0., 0., k * .016), 1.); float sh = shade((instanceMatrix * vec4(0., 0., 0., 1.)).xz);   // each blade arcs over towards its tip; it is shaded where it is rooted
       ip.x += k * .022 * sin(wind * 1.7 + ip.z * 1.9 + ip.x * .8);
       vec2 d = ip.xz - push.xy; float near = 1. - smoothstep(.0, push.z + .001, length(d * vec2(2.3, 1.)));
       ip.y *= 1. - .72 * near; ip.xz += normalize(d + .0001) * near * k * .05;
       float under = 1. - smoothstep(.05, .42, distance(ip.xz, ballAt.xy)); under *= ballAt.z;
-      ip.y *= 1. - .6 * under; vAO = 1. - .72 * max(under, 1. - smoothstep(push.z * .55, push.z * 1.25 + .001, length(d * vec2(2.3, 1.))));
+      ip.y *= 1. - .6 * under; vAO = sh * (1. - .72 * max(under, 1. - smoothstep(push.z * .55, push.z * 1.25 + .001, length(d * vec2(2.3, 1.)))));
       vec4 mvPosition = modelViewMatrix * ip; gl_Position = projectionMatrix * mvPosition;`);
-    s.fragmentShader = 'varying float vY; varying float vAO;\n' + s.fragmentShader.replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\nnormal = normalize(vNormal);').replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.rgb *= mix(.03, .56, vY * vY * (3. - 2. * vY)) * vAO; diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(1.5, 1.35, .7), smoothstep(.8, 1., vY) * .5);   // dark in the thatch, bright and a little yellow at the tips');
+    s.fragmentShader = 'varying float vY; varying float vAO;\n' + s.fragmentShader.replace('#include <opaque_fragment>', 'outgoingLight *= mix(vec3(.30, .50, .32), vec3(1.), smoothstep(0., .50, vAO));   // in shadow the reflection of the sky goes too, or the patch turns to a grey film\n#include <opaque_fragment>')
+      .replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\nnormal = normalize(vNormal);').replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.rgb *= mix(.018, .60, pow(vY, 1.35)) * vAO; diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(1.45, 1.3, .7), smoothstep(.78, 1., vY) * .5);   // near black down in the thatch, lightening all the way up, a little yellow at the tips');
   };
   const grass = new T.InstancedMesh(blade, mat, blades), m = new T.Matrix4(), q = new T.Quaternion(), e = new T.Euler(), c = new T.Color();
   for (let i = 0; i < blades; i++) {
     const r = i % 2 ? 1.25 * Math.sqrt(-Math.log(1 - Math.random() * .97)) : 5.6 * Math.pow(Math.random(), .62), a = Math.random() * 6.2832, z = Math.sin(a) * r;   // half of them packed under the boots
-    e.set((Math.random() - .5) * .7, Math.random() * 6.28, (Math.random() - .5) * .7);
-    m.compose(new T.Vector3(Math.cos(a) * r, 0, z), q.setFromEuler(e), new T.Vector3(1, (.04 + Math.random() * .05) * (1 - .85 * T.MathUtils.smoothstep(r, 3.0, 5.6)), 1));
+    const x = Math.cos(a) * r, tuft = clump(x * 2.6, z * 2.6), stripe = Math.sin(z * MOW + .6) > 0, dry = Math.random() < .07, tall = Math.pow(Math.random(), 1.6);
+    // every blade its own length, width and green: long and short in tufts, a few gone dry and yellow, and each mown stripe laid over the way the roller went
+    e.set((Math.random() - .5) * .7 + (stripe ? .22 : -.22), (Math.random() - .5) * 1.4, (Math.random() - .5) * .7);
+    m.compose(new T.Vector3(x, 0, z), q.setFromEuler(e), new T.Vector3(.75 + Math.random() * .6, (.034 + .034 * tuft + .05 * tall) * (1 - .85 * T.MathUtils.smoothstep(r, 3.0, 5.6)), 1));
     grass.setMatrixAt(i, m);
-    grass.setColorAt(i, c.setHSL(.27 + Math.random() * .08, .55 + Math.random() * .2, (Math.sin(z * .42 + .6) > 0 ? .15 : .105) + Math.random() * .09));
+    grass.setColorAt(i, c.setHSL(dry ? .15 + Math.random() * .05 : .245 + Math.random() * .12 + .03 * tuft, dry ? .38 : .5 + Math.random() * .3, (stripe ? .165 : .095) * (.75 + .5 * tuft) + Math.random() * .08));
   }
   grass.receiveShadow = true; grass.frustumCulled = false; g.add(grass); return g;
 }
