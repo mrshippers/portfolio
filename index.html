@@ -168,6 +168,7 @@ a.proj:hover h3{color:var(--gold)}
 .piece.wide .stage{aspect-ratio:16/10}
 .piece.wide .cap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:48px;align-items:start}
 .piece.wide .cap dl{margin-top:4px}
+.piece.wide:nth-of-type(even) .frame{order:0}
 .piece:nth-of-type(even) .frame,.piece:nth-of-type(even) .duo,.piece:nth-of-type(even) .phones{order:2}
 .piece.pending{display:none}
 .frame{position:relative;border:1px solid var(--line-2);border-radius:var(--r);background:var(--bg-2);overflow:hidden;box-shadow:0 40px 80px -40px rgba(20,24,40,.28);transition:border-color .3s,transform .4s var(--ease)}
@@ -190,7 +191,7 @@ a.proj:hover h3{color:var(--gold)}
 .play{position:absolute;left:0;top:0;border:0;transform-origin:0 0;opacity:0}
 .play.on{opacity:1}
 .tp{display:none}
-@media (hover:none){.pt{display:none}.tp{display:inline}}
+@media (hover:none){.pt,.keys{display:none!important}.tp{display:inline}}
 .ticker figure:has(.play.on) figcaption{opacity:0}
 .ticker figcaption{z-index:2;position:absolute;left:14px;bottom:12px;font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--ink);letter-spacing:.02em}
 .ticker figure.dark figcaption{color:#e9eaee}
@@ -242,6 +243,8 @@ footer{padding:28px 0 48px;color:var(--mute);font-size:13px;display:flex;justify
   .piece:nth-of-type(even) .frame,.piece:nth-of-type(even) .duo,.piece:nth-of-type(even) .phones{order:0}
   .duo{grid-template-columns:1fr}
   .piece.wide .cap{grid-template-columns:1fr;gap:20px}
+  .piece dl.brief{grid-template-columns:1fr;gap:2px}
+  .piece dl.brief dd{margin-bottom:14px}
   .piece.wide .stage{aspect-ratio:16/10}
   .chrome i{display:none}
   .chrome .url{text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
@@ -354,8 +357,8 @@ footer{padding:28px 0 48px;color:var(--mute);font-size:13px;display:flex;justify
       <a class="proj rv" href="https://github.com/mrshippers/evidence" data-k="4"><canvas aria-hidden="true"></canvas><div><h3>Evidence <small>model distillation, open source</small></h3><p>A clinician’s reasoning, drafted by a large teacher and curated to train a small on-device student. First run done: held-out loss 3.87 to 1.84, still in research. The app today: 100% red-flag recall, and the failing metrics are published too.</p></div><div class="rc"><span class="num">500</span><span>curated teacher examples</span></div></a>
       <div class="proj rv" data-k="-1"><canvas aria-hidden="true"></canvas><div><h3>Ava evals <small>LLM judge, sabotage gate</small></h3><p>Deletes the escalation rules from the voice agent’s prompt and checks the harness notices. A deterministic check sits under the judge, because the judge alone misses.</p></div><div class="rc"><span class="num">5 of 9</span><span>sabotaged red flags the judge caught alone</span></div></div>
       <div class="proj rv" data-k="-1"><canvas aria-hidden="true"></canvas><div><h3>TradeMind <small>iOS, client build</small></h3><p>The business side of an electrician’s week: calls, jobs, quotes, invoices, certificates, payment.</p></div><div class="rc"><span class="num">10</span><span>screens designed before any app code</span></div></div>
+      <a class="proj rv" href="https://the-boroughs.pages.dev" data-k="-1"><canvas aria-hidden="true"></canvas><div><h3>The Boroughs <small>WebGPU, playable</small></h3><p>A driving game on real London street geometry. A film opens and hands you the wheel with no cut.</p></div><div class="rc"><span class="num">5</span><span>boroughs, joined by link roads</span></div></a>
       <a class="proj rv" href="https://peoples-of-africa.pages.dev" data-k="-1"><canvas aria-hidden="true"></canvas><div><h3>Peoples of Africa <small>WebGL, open source</small></h3><p>A 3D terrain diorama of 835 ethnographic groups joined across three academic datasets.</p></div><div class="rc"><span class="num">6.7&times;</span><span>faster load, 37s to 5.5s</span></div></a>
-      <div class="proj rv" data-k="-1"><canvas aria-hidden="true"></canvas><div><h3>The Boroughs <small>WebGPU, in progress</small></h3><p>A driving game on real London street geometry. A film opens and hands you the wheel with no cut.</p></div><div class="rc"><span class="num">5</span><span>boroughs, joined by link roads</span></div></div>
       <div class="proj rv" data-k="-1"><canvas aria-hidden="true"></canvas><div><h3>Driiva <small>insurtech, client build</small></h3><p>Web and mobile over one identity layer. Insurer and Stripe webhooks hardened for production.</p></div><div class="rc"><span class="num">535</span><span>tests green at cutover</span></div></div>
       <a class="proj rv" href="https://github.com/mrshippers/injury-time" data-k="-1"><canvas aria-hidden="true"></canvas><div><h3>Injury Time <small>Next.js, Supabase, R3F</small></h3><p>Football management for non-league clubs: squad load, injury risk, readiness.</p></div><div class="rc"><span class="num">16</span><span>PRs merged in under three days</span></div></a>
       <a class="proj rv" href="https://github.com/mrshippers/sillage" data-k="-1"><canvas aria-hidden="true"></canvas><div><h3>Sillage <small>React 19, three.js, Capacitor</small></h3><p>A fragrance wardrobe that keeps its data on the device: shelf, wear diary, pairing by chemistry.</p></div><div class="rc"><span class="num">5</span><span>tabs, one local store</span></div></a>
@@ -409,6 +412,21 @@ footer{padding:28px 0 48px;color:var(--mute);font-size:13px;display:flex;justify
     </div>
   </article>
 
+  <article class="piece wide">
+    <div class="frame">
+      <div class="chrome"><span class="url">the-boroughs.pages.dev</span><button class="keys" data-live="https://the-boroughs.pages.dev">Open live here</button></div>
+      <div class="stage"><video src="assets/boroughs.mp4" poster="assets/boroughs-poster.jpg" muted loop playsinline preload="none" aria-label="Recording: driving the Westway at night in the rain"></video></div>
+    </div>
+    <div class="cap">
+      <div><h3>The Boroughs</h3>
+      <p class="what">Late 2000s London, one night, after rain. A film opens, the camera settles behind the car, and the controls are yours.</p>
+      <p class="what">I direct it by prompt. Each point is something I asked for, and what it took.</p>
+      <p class="gos"><a class="go" href="https://the-boroughs.pages.dev">Open full screen</a></p>
+      <p class="what">Needs a keyboard and a desktop browser.</p></div>
+      <dl class="brief"><dt>Real streets</dt><dd>4,534 building footprints and 742 stretches of road from OpenStreetMap, in five boroughs joined by link roads</dd><dt>Quality over frame rate</dt><dd>Locked at 30fps, with a 28ms graphics budget a frame, measured at 2560×1440. It goes on shadows, bounce light and wet reflections</dd><dt>Wet, not shiny</dt><dd>Reflections follow viewing angle and roughness, so only standing water mirrors. The tyres leave rings in it</dd><dt>An engine, not a fan</dt><dd>Six uneven cylinders synthesised through two manifolds, a pipe and a silencer. No recordings</dd><dt>Softer, bluer headlights</dt><dd>The lamp is tinted, not the road, because pale blue reads warm under sodium street light</dd><dt>Never mark your own work</dt><dd>Fresh critics compare unlabelled before and after frames. Three failed passes and it stops</dd></dl>
+    </div>
+  </article>
+
   <article class="piece">
     <div class="frame">
       <div class="chrome"><span class="url">peoples-of-africa.pages.dev</span><button data-live="https://peoples-of-africa.pages.dev">Open live here</button></div>
@@ -419,18 +437,6 @@ footer{padding:28px 0 48px;color:var(--mute);font-size:13px;display:flex;justify
       <p class="what">A terrain map of the continent’s peoples, after the 1971 National Geographic pair. Drag to orbit, scroll to drop in.</p></div>
       <dl><dt>Built with</dt><dd>Three.js, custom terrain shaders, three academic datasets</dd><dt>Detail</dt><dd>Labels set along their regions and laid out as the camera settles</dd><dt>Speed</dt><dd>Load staged from 37s to 5.5s to interactive</dd></dl>
       <a class="go" href="https://peoples-of-africa.pages.dev">Open full screen</a>
-    </div>
-  </article>
-
-  <article class="piece">
-    <div class="frame">
-      <div class="chrome"><span class="url">the boroughs, w10</span></div>
-      <div class="stage"><video src="assets/boroughs.mp4" poster="assets/boroughs-poster.jpg" muted loop playsinline preload="none" aria-label="Recording: driving the Westway at night in the rain"></video></div>
-    </div>
-    <div>
-      <h3>The Boroughs</h3>
-      <p class="what">A driving game on real London street geometry. A film opens, the camera settles behind the car, and the controls are yours.</p>
-      <dl><dt>Built with</dt><dd>Three.js on WebGPU, WebAudio, OpenStreetMap data</dd><dt>Budget</dt><dd>Screen-space wet reflections and temporal anti-aliasing at a locked 30fps</dd></dl>
     </div>
   </article>
 
